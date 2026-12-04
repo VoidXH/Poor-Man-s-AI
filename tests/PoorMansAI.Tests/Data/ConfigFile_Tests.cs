@@ -75,6 +75,9 @@ public class ConfigFile_Tests : TestWithContext {
                 foreach (LLModel model in models.Values) {
                     Assert.IsFalse(string.IsNullOrEmpty(model.Name));
                     Assert.IsFalse(string.IsNullOrEmpty(model.FilePath));
+                    string modelPrefix = configData.First(x => x.Key.StartsWith("Model") && x.Value == model.Name).Key;
+                    string modelUrl = configData[modelPrefix + (llm ? "LLM" : "SLM")].Split(';', StringSplitOptions.TrimEntries)[0];
+                    Assert.AreEqual(Path.GetFileName(modelUrl), Path.GetFileName(model.FilePath));
                     Assert.IsNotNull(model.SystemMessage);
                     Assert.IsGreaterThanOrEqualTo(0.0f, model.Temperature);
                     Assert.IsGreaterThanOrEqualTo(0.0f, model.MinP);

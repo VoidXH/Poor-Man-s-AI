@@ -92,8 +92,12 @@ namespace PoorMansAI.Configuration {
         static void PrepareLLMs(ref bool prepTextSent) {
             Directory.CreateDirectory(Config.models);
             foreach (string prefix in Config.ForEachModel()) {
-                CheckLLM(Config.GetValue(prefix + "SLM"), ref prepTextSent);
-                CheckLLM(Config.GetValue(prefix + "LLM"), ref prepTextSent);
+                foreach (string url in Config.GetModelUrls(prefix, false)) {
+                    CheckLLM(url, ref prepTextSent);
+                }
+                foreach (string url in Config.GetModelUrls(prefix, true)) {
+                    CheckLLM(url, ref prepTextSent);
+                }
                 if (Config.TryGetValue(prefix + "MMProj", out string mmprojUrl)) {
                     CheckLLM(mmprojUrl, ref prepTextSent);
                 }

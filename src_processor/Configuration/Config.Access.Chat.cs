@@ -154,6 +154,13 @@ namespace PoorMansAI.Configuration {
         public static IEnumerable<string> GetModelNames() => ForEachModel().Select(x => GetValue(x));
 
         /// <summary>
+        /// Gets the download URLs for a configured model variant. Semicolon-separated
+        /// values represent multiple files to download for the same model.
+        /// </summary>
+        internal static string[] GetModelUrls(string prefix, bool large) =>
+            GetValue(prefix + (large ? "LLM" : "SLM")).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        /// <summary>
         /// Enumerates the user-set models and returns the prefix for each of them.
         /// </summary
         internal static IEnumerable<string> ForEachModel() => ForEach("Model");

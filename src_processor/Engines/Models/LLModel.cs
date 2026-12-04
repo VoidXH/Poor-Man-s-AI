@@ -66,7 +66,7 @@ public class LLModel {
     /// <param name="large">The file path shall be the large version that runs when the machine only processes LLMs and nothing else</param>
     public LLModel(string prefix, bool large) {
         Name = Config.GetValue(prefix);
-        FilePath = Path.Combine(Config.models, Path.GetFileName(Config.GetValue(prefix + (large ? "LLM" : "SLM"))));
+        FilePath = Path.Combine(Config.models, Path.GetFileName(Config.GetModelUrls(prefix, large)[0]));
         SystemMessage = Config.GetValue(prefix + "SystemMessage");
 
         string postMessageKey = prefix + "PostMessage";
