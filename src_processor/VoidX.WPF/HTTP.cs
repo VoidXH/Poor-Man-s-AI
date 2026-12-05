@@ -1,4 +1,5 @@
 ﻿using System.Net;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Text;
 
@@ -238,6 +239,11 @@ namespace VoidX.WPF {
                 using HttpResponseMessage response = await CreateClient(cookies, timeoutSeconds).
                     SendAsync(request, HttpCompletionOption.ResponseHeadersRead, canceller);
                 LastStatusCode = (int)response.StatusCode;
+                if (!response.IsSuccessStatusCode) {
+                    string body = await response.Content.ReadAsStringAsync();
+                    LogRequestHeaders(request, response);
+                    throw new HttpRequestException($"Server returned {(int)response.StatusCode} {response.ReasonPhrase}.{Environment.NewLine}Body: {body}");
+                }
                 response.EnsureSuccessStatusCode();
                 using Stream stream = await response.Content.ReadAsStreamAsync();
                 using StreamReader reader = new(stream);
